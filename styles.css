@@ -351,6 +351,12 @@ textarea {
   order: 1;
 }
 
+.hero-figure {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
 .hero-frame {
   position: relative;
   overflow: hidden;
@@ -376,6 +382,30 @@ textarea {
   object-fit: cover;
   object-position: center 62%;
   display: block;
+}
+
+.hero-credit {
+  margin-top: 0.55rem;
+  text-align: right;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.88rem;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+  color: var(--ink-muted);
+}
+
+.hero-credit-link {
+  color: var(--ink-soft);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: color var(--t-fast) var(--ease-couture),
+              border-color var(--t-fast) var(--ease-couture);
+}
+
+.hero-credit-link:hover {
+  color: var(--burgundy);
+  border-bottom-color: var(--gold-hairline);
 }
 
 .hero-copy {
@@ -1019,10 +1049,18 @@ textarea {
     justify-content: flex-end;
   }
 
+  .hero-figure {
+    max-width: 540px;
+  }
+
   .hero-frame {
     aspect-ratio: 4 / 5;
     max-height: 78svh;
-    max-width: 540px;
+  }
+
+  .hero-credit {
+    margin-top: 0.65rem;
+    font-size: 0.92rem;
   }
 
   .hero-frame::after {
