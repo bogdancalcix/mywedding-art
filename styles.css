@@ -395,19 +395,6 @@ textarea {
   color: var(--ink-muted);
 }
 
-.hero-credit-link {
-  color: var(--ink-soft);
-  border-bottom: 1px solid transparent;
-  padding-bottom: 1px;
-  transition: color var(--t-fast) var(--ease-couture),
-              border-color var(--t-fast) var(--ease-couture);
-}
-
-.hero-credit-link:hover {
-  color: var(--burgundy);
-  border-bottom-color: var(--gold-hairline);
-}
-
 .hero-copy {
   order: 2;
   display: flex;
