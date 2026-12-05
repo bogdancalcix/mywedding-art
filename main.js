@@ -88,8 +88,8 @@
         const isSelected = btn.getAttribute("aria-pressed") === "true";
 
         if (mode === "single") {
-          // Required groups (languages) stay selected; optional groups (timeline) toggle off cleanly
-          const allowDeselect = name !== "languages";
+          // Required groups (languages, timeline) stay selected once chosen
+          const allowDeselect = name !== "languages" && name !== "timeline";
           buttons.forEach((b) => b.setAttribute("aria-pressed", "false"));
           if (!isSelected || !allowDeselect) {
             btn.setAttribute("aria-pressed", "true");
@@ -111,6 +111,10 @@
         }
 
         syncHidden();
+        const wrap = group.closest(".field");
+        if (wrap && hiddenInput && hiddenInput.value.trim()) {
+          wrap.classList.remove("has-error");
+        }
       });
     });
 
@@ -141,7 +145,13 @@
       { id: "couple-names", key: "names", check: (v) => v.trim().length >= 2 },
       { id: "couple-email", key: "email", check: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
       { id: "wedding-date", key: "date", check: (v) => v.trim().length >= 2 },
-      { id: "wedding-location", key: "location", check: (v) => v.trim().length >= 2 }
+      { id: "wedding-location", key: "location", check: (v) => v.trim().length >= 2 },
+      {
+        id: "input-timeline",
+        key: "timeline",
+        check: (v) => v.trim().length > 0,
+        focusEl: () => form.querySelector('[data-pill-group="timeline"] .choice-pill')
+      }
     ];
 
     requiredFields.forEach(({ id, key, check }) => {
@@ -159,6 +169,7 @@
       const lines = [
         `Couple's Names: ${data.couple_names}`,
         `Email: ${data.email}`,
+        `Phone / Instagram: ${data.contact_handle || "Not provided"}`,
         `Wedding Date: ${data.wedding_date}`,
         `Location & Venue: ${data.wedding_location}`,
         `Languages Needed: ${data.languages || "English only"}`,
@@ -182,13 +193,13 @@
 
       // Gentle inline validation
       let firstInvalid = null;
-      requiredFields.forEach(({ id, key, check }) => {
+      requiredFields.forEach(({ id, key, check, focusEl }) => {
         const input = document.getElementById(id);
         const wrap = form.querySelector(`[data-field="${key}"]`);
         if (!input || !wrap) return;
         const ok = check(input.value);
         wrap.classList.toggle("has-error", !ok);
-        if (!ok && !firstInvalid) firstInvalid = input;
+        if (!ok && !firstInvalid) firstInvalid = focusEl ? focusEl() || input : input;
       });
 
       if (firstInvalid) {
