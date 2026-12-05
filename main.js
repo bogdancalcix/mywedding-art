@@ -7,17 +7,11 @@
   "use strict";
 
   /**
-   * LIVE EMAIL DELIVERY CONFIGURATION (Zero-Server Static Setup)
-   * When deploying to mywedding.art:
-   *   Option A (Web3Forms — free): Get a key at https://web3forms.com and paste below.
-   *   Option B (Formspree — free): Set provider: "formspree" and endpoint to your Formspree URL.
-   * While accessKey is empty, the form runs in interactive studio preview mode and also
-   * prepares a pre-filled mailto: link to hello@mywedding.art.
+   * LIVE SUPABASE + RESEND DELIVERY CONFIGURATION
+   * Saves every inquiry into public.studio_inquiries and emails hello@mywedding.art via Resend.
    */
   const INQUIRY_CONFIG = {
-    provider: "web3forms",
-    endpoint: "https://api.web3forms.com/submit",
-    accessKey: "", // Paste Web3Forms access key when deploying live
+    endpoint: "https://gfkpxyxgrfaumyqalgpg.supabase.co/functions/v1/mywedding-api",
     fallbackEmail: "hello@mywedding.art"
   };
 
