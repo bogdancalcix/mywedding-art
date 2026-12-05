@@ -211,34 +211,27 @@
       submitLabel.textContent = "Sending your note...";
 
       let deliveredLive = false;
-      if (INQUIRY_CONFIG.accessKey && INQUIRY_CONFIG.endpoint) {
+      if (INQUIRY_CONFIG.endpoint) {
         try {
-          const payload =
-            INQUIRY_CONFIG.provider === "web3forms"
-              ? {
-                  access_key: INQUIRY_CONFIG.accessKey,
-                  subject: `New Wedding Inquiry — ${firstName} (${data.wedding_date})`,
-                  from_name: "My Wedding Art Atelier",
-                  replyto: data.email,
-                  ...data
-                }
-              : data;
-
           const res = await fetch(INQUIRY_CONFIG.endpoint, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
               Accept: "application/json"
             },
-            body: JSON.stringify(payload)
+            body: JSON.stringify({
+              action: "inquiry",
+              ...data
+            })
           });
-          deliveredLive = res.ok;
+          const result = await res.json().catch(() => null);
+          deliveredLive = Boolean(res.ok && result && result.ok === true);
         } catch {
           deliveredLive = false;
         }
       }
 
-      // Prepare pre-filled email copy link as effortless concierge option
+      // Prepare pre-filled email fallback if network delivery fails
       if (mailtoFallback) {
         const subject = encodeURIComponent(`Wedding Invitation Inquiry — ${firstName}`);
         const body = encodeURIComponent(buildSummaryBody(data));
@@ -247,14 +240,19 @@
       }
 
       if (confHeading) {
-        confHeading.textContent = firstName
-          ? `Thank you, ${firstName}. Your note has arrived.`
-          : "Thank you. Your note has arrived.";
+        if (deliveredLive) {
+          confHeading.textContent = firstName
+            ? `Thank you, ${firstName}. Your note has arrived.`
+            : "Thank you. Your note has arrived.";
+        } else {
+          confHeading.textContent = "We couldn't reach the studio just now.";
+        }
       }
 
       if (confText) {
-        confText.textContent =
-          "We will review the details of your celebration and reply personally within 48 hours with a tailored quote and an initial creative direction for your invitation.";
+        confText.textContent = deliveredLive
+          ? "We will review the details of your celebration and reply personally within 48 hours with a tailored quote and an initial creative direction for your invitation."
+          : "Please tap below to send your pre-filled inquiry directly by email, or write to us at hello@mywedding.art.";
       }
 
       form.style.display = "none";

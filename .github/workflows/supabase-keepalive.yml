@@ -1,0 +1,16 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    # Runs every 4 days at 09:00 UTC so the Supabase Free Tier project never pauses
+    - cron: "0 9 */4 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase Edge Function & Postgres
+        run: |
+          curl -fsS "https://gfkpxyxgrfaumyqalgpg.supabase.co/functions/v1/mywedding-api"
+          echo ""
