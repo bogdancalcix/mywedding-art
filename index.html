@@ -299,11 +299,9 @@
                 </div>
               </div>
 
-              <!-- Optional Direct Contact: Phone / WhatsApp or Instagram -->
+              <!-- Required Direct Contact: Phone / WhatsApp or Instagram -->
               <div class="field" data-field="contact">
-                <label for="contact-handle" class="field-label">
-                  Phone / WhatsApp or Instagram <span class="field-hint">(optional)</span>
-                </label>
+                <label for="contact-handle" class="field-label">Phone / WhatsApp or Instagram *</label>
                 <input
                   id="contact-handle"
                   name="contact_handle"
@@ -311,7 +309,9 @@
                   class="field-input"
                   placeholder="+39 340 ... or @yourhandle"
                   autocomplete="tel"
+                  required
                 />
+                <span class="field-error" role="alert">Please share a phone number, WhatsApp, or Instagram handle.</span>
               </div>
 
               <!-- Row 2: Wedding Date + Location & Venue -->

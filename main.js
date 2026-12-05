@@ -144,6 +144,7 @@
     const requiredFields = [
       { id: "couple-names", key: "names", check: (v) => v.trim().length >= 2 },
       { id: "couple-email", key: "email", check: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+      { id: "contact-handle", key: "contact", check: (v) => v.trim().length >= 3 },
       { id: "wedding-date", key: "date", check: (v) => v.trim().length >= 2 },
       { id: "wedding-location", key: "location", check: (v) => v.trim().length >= 2 },
       {
